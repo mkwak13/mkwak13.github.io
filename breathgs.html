@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Breathing-Phase Gaussian Splatting · Minseok Kwak</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="Breathing-phase Gaussian splatting: live 3D reconstruction and short-term forecasting of deforming tissue in robotic surgery video." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Minseok Kwak, home"><span class="mark" aria-hidden="true"></span>Minseok Kwak</a>
+    <nav class="nav-wrap" aria-label="Primary"><ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#projects">Work</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul></nav>
+    <a class="btn btn-primary btn-sm" href="mailto:mkwak133@gmail.com">Email me</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="doc-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#projects"><span class="ar" aria-hidden="true">←</span> Back to work</a>
+      <div><span class="status status-review">MSc thesis · in progress · full release after submission</span></div>
+      <h1>Breathing-Phase Gaussian Splatting for Live Surgical 3D Reconstruction</h1>
+      <p class="sub">Live 3D reconstruction of deforming tissue in robotic surgery video, built on the observation that most tissue motion between instrument interactions is <strong>ventilated breathing, which is close to periodic</strong>.</p>
+      <div class="stats">
+        <div class="stat"><b class="acc">21–31 ms</b><span>Per-frame update, inside the 33 ms real-time budget at 30 FPS</span></div>
+        <div class="stat"><b class="acc">−50%</b><span>Depth error near instruments vs offline Deform3DGS</span></div>
+        <div class="stat"><b>+2–3 dB</b><span>Forecast 0.5–1 s ahead vs holding the last frame</span></div>
+        <div class="stat"><b>7 ms</b><span>Per forecast</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-sec">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="abstract">
+          <span class="lab">Overview</span>
+          <p>Dynamic Gaussian splatting reconstructs deforming surgical scenes at high quality, but most methods are offline: they need the whole video before they can fit a model. This project makes the reconstruction live. Instead of giving every Gaussian its own free motion over time, the deformation of the whole scene is driven by <strong>one shared breathing phase and amplitude per frame</strong>, estimated from the video alone, with no external sensors or CT. A small residual, restricted to the region around the instruments, captures motion that breathing does not explain. Each new frame then only needs a handful of parameters plus the residual near the tools, which keeps the update within a real-time budget. Because the phase is explicit, it can also be extrapolated forward to render where the tissue <strong>will</strong> be, compensating for system latency in augmented-reality overlays.</p>
+        </div>
+        <p class="figcap" style="margin-top:18px">Full method, code and results will be released after submission.</p>
+      </div>
+      <div class="viewer" data-explorer>
+        <div class="seg" role="tablist" aria-label="Reconstruction outputs">
+          <button role="tab" data-layer="input" aria-selected="true" data-text="<b>Input frame.</b> In-vivo robotic surgery video (StereoMIS) with breathing, instruments and tissue contact.">Input</button>
+          <button role="tab" data-layer="depth" aria-selected="false" data-text="<b>Rendered depth.</b> Depth rendered from the live breathing-phase model; instruments are masked out.">Rendered depth</button>
+        </div>
+        <div class="stage" style="aspect-ratio: 640 / 512">
+          <div class="layers">
+            <img width="640" height="512" data-name="input" class="on" src="img/breathgs/input.jpg" alt="StereoMIS surgical video frame" loading="lazy" />
+            <img width="640" height="512" data-name="depth" src="img/breathgs/depth.jpg" alt="Depth rendered from the breathing-phase Gaussian model" loading="lazy" />
+          </div>
+        </div>
+        <p class="explain" data-explain></p>
+        <div class="viewer-foot"><span class="readout" data-readout>Switch layers above</span><span>StereoMIS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-sec alt">
+    <div class="narrow prose">
+      <h2>The idea</h2>
+      <ul>
+        <li><strong>One clock for the whole scene:</strong> every Gaussian moves as a low-rank harmonic function of a single shared breathing phase, scaled by a per-frame amplitude.</li>
+        <li><strong>Phase from video alone:</strong> the breathing phase is estimated from optical flow on past frames only, so the method stays causal.</li>
+        <li><strong>Residual only where it is needed:</strong> non-periodic motion from instruments and the tissue they touch is handled by a residual gated to the region around the tools.</li>
+        <li><strong>Forecasting for free:</strong> extrapolating the phase predicts the tissue a fraction of a second ahead, the time a display pipeline typically lags behind the camera.</li>
+      </ul>
+
+      <h2 style="margin-top:56px">Current progress</h2>
+      <ul>
+        <li><strong>Live reconstruction:</strong> the per-frame update runs in 21–31 ms on a V100 and matches offline Deform3DGS on held-out stereo views, with up to 50% lower depth error near instruments.</li>
+        <li><strong>Forecasting:</strong> predicting 0.5–1 s ahead from the breathing phase beats holding the last frame by 2–3 dB and beats straight-line phase extrapolation, at about 7 ms per forecast.</li>
+        <li><strong>Latency compensation:</strong> on a simulated display delay, the forecast frame reaches 33.0 dB against 24.1 dB for the delayed frame.</li>
+        <li><strong>Now:</strong> running the full pipeline end to end in streaming mode, with periodic background refits of the model.</li>
+      </ul>
+
+      <div class="kw">
+        <span class="lab">Keywords</span>
+        <ul class="tags"><li class="tag">Gaussian Splatting</li><li class="tag">Deformable Reconstruction</li><li class="tag">Robotic Surgery</li><li class="tag">Real-time</li><li class="tag">Forecasting</li><li class="tag">Latency Compensation</li><li class="tag">StereoMIS</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap doc-foot">
+  <a class="back" style="margin:0" href="index.html#projects"><span class="ar" aria-hidden="true">←</span> Back to work</a>
+  <span>Full release after submission</span>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
