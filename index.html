@@ -130,7 +130,7 @@
             <div class="cv-meta">
               <h3>Curriculum Vitae</h3>
               <p>Education, research, experience and technical skills on one page.</p>
-              <p class="cv-sub">Updated Nov 2026 · PDF · 1 page</p>
+              <p class="cv-sub">Updated Dec 2026 · PDF · 1 page</p>
               <div class="cv-actions">
                 <a class="btn btn-primary btn-sm" href="Minseok_Kwak_CV.pdf" target="_blank" rel="noopener">View CV <span class="ar up" aria-hidden="true">↗</span></a>
                 <a class="btn btn-secondary btn-sm" href="Minseok_Kwak_CV.pdf" download>Download</a>
@@ -235,6 +235,21 @@
       </article>
 
       <div class="work-grid">
+        <article class="card pcard wide">
+          <span class="status status-review">MSc thesis · in progress</span>
+          <h3>Breathing-Phase Gaussian Splatting for Live Surgical 3D Reconstruction</h3>
+          <p>Live 3D reconstruction of deforming tissue in robotic surgery video. <strong>One shared breathing phase drives
+            every Gaussian</strong>, with a small residual only near the instruments, so each new frame is updated within a
+            real-time budget while matching offline Deform3DGS. The same phase forecasts where the tissue will be, to
+            compensate for display latency in AR overlays.</p>
+          <div class="metrics">
+            <div class="metric"><b class="num">21–31 ms</b><span>Per-frame update, inside the 33 ms real-time budget</span></div>
+            <div class="metric"><b class="num">−50%</b><span>Depth error near tools vs offline Deform3DGS (0.074 → 0.037)</span></div>
+            <div class="metric"><b class="num">+2–3 dB</b><span>Forecast 0.5–1 s ahead vs holding the last frame</span></div>
+            <div class="metric"><b class="num">7 ms</b><span>Per forecast</span></div>
+          </div>
+          <ul class="tags"><li class="tag">Gaussian Splatting</li><li class="tag">Surgical Video</li><li class="tag">Deformable 3D Reconstruction</li><li class="tag">Real-time</li><li class="tag">Forecasting</li></ul>
+        </article>
         <a class="card pcard" href="spatialmosaic.html">
           <img width="1400" height="1030" class="ghost" src="sm_bg.jpg" alt="" aria-hidden="true" loading="lazy" />
           <span class="status status-preprint">arXiv preprint · arXiv:2512.23365</span>

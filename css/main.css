@@ -311,6 +311,9 @@ a.card:active { transform: scale(0.99); }
 .pcard h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; margin: 14px 0 10px; }
 .pcard p { font-size: 15.5px; margin-bottom: 16px; }
 .pcard .tags { margin-top: auto; padding-top: 4px; }
+.pcard.wide { grid-column: 1 / -1; }
+.pcard.wide .status { align-self: flex-start; }
+.pcard.wide .metrics { margin-bottom: 18px; }
 .pcard .go { margin-top: 18px; font-weight: 500; color: var(--accent); font-size: 15px; }
 .pcard .go .ar { display: inline-block; transition: transform 220ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .pcard:hover .go .ar { transform: translateX(3px); } }
