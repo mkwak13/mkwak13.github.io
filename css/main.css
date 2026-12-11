@@ -313,6 +313,7 @@ a.card:active { transform: scale(0.99); }
 .pcard .tags { margin-top: auto; padding-top: 4px; }
 .pcard.wide { grid-column: 1 / -1; }
 .pcard.wide .status { align-self: flex-start; }
+.pcard.wide .ghost { height: 100%; }
 .pcard.wide .metrics { margin-bottom: 18px; }
 .pcard .go { margin-top: 18px; font-weight: 500; color: var(--accent); font-size: 15px; }
 .pcard .go .ar { display: inline-block; transition: transform 220ms var(--ease-out); }
