@@ -250,6 +250,10 @@ main { display: block; }
 @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: stretch; } }
 .about-text { display: grid; gap: 20px; font-size: 17px; }
 .about-text h3 { font-size: 15px; font-family: var(--mono); font-weight: 500; color: var(--accent-ink); margin-bottom: -10px; }
+/* photo and caption share one white card, so the caption stays readable over the background heart */
+.photo-fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-1); }
+.photo-fig .photo { border: 0; border-radius: 0; }
+.photo-fig .figcap { margin: 0; padding: 12px 18px 14px; color: var(--ink-2); }
 .photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 897 / 542; background: var(--surface-2); } /* the whole photo: presenter and audience */
 .about-side { display: flex; flex-direction: column; gap: 20px; }
 .cv { flex: 1; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; padding: 22px 24px; }
