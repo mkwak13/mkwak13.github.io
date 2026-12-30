@@ -95,7 +95,7 @@ window.KO_TEXT = {
 "Depth map predicted by SEAMLESS for the colonoscopy frame": "SEAMLESS가 대장내시경 프레임에서 예측한 깊이 맵",
 "Colonoscopy input frame from the C3VD dataset": "C3VD 데이터셋의 대장내시경 입력 프레임",
 "Compare the input frame with the predicted depth": "입력 프레임과 예측 깊이 비교",
-"Minseok presenting to an audience in a lecture hall": "강의실에서 발표하는 곽민석",
+"Minseok presenting his endoscopy depth estimation project to an audience at UCL": "UCL에서 내시경 깊이 추정 프로젝트를 발표하는 곽민석",
 "Open CV (PDF) in a new tab": "CV(PDF)를 새 탭에서 열기",
 "First page of Minseok Kwak's CV": "곽민석 CV 첫 페이지",
 "SEAMLESS outputs": "SEAMLESS 출력",
