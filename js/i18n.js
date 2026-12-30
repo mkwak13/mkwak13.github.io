@@ -4,11 +4,13 @@
   var KEY = 'lang', root = document.documentElement, q = /[?&]lang=(ko|en)\b/.exec(location.search), lang = q && q[1];
   try { if (lang) localStorage.setItem(KEY, lang); else lang = localStorage.getItem(KEY); } catch (e) {}
   var ko = lang === 'ko';
+  /* reuse this file's ?v=... for ko.js, so browsers never pair a new page with an old translation file */
+  var me = document.currentScript, ver = me && me.src.indexOf('?') > 0 ? me.src.slice(me.src.indexOf('?')) : '';
   if (ko) {
     root.lang = 'ko';
     root.style.visibility = 'hidden'; /* avoid a flash of English; apply() shows the page, the timer is a fallback */
     setTimeout(function () { root.style.visibility = ''; }, 3000);
-    document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"><script src="js/ko.js"><\/script>');
+    document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"><script src="js/ko.js' + ver + '"><\/script>');
   }
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
 
