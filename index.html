@@ -237,6 +237,33 @@
         </div>
       </article>
 
+      <article class="card feature">
+        <div>
+          <span class="status status-project">Web app · live demo</span>
+          <h3><a href="https://mkwak13.github.io/seamless-3d-viewer/" target="_blank" rel="noopener">SEAMLESS 3D Viewer: Relighting Endoscopy in the Browser</a></h3>
+          <p class="lead">An interactive viewer that turns a single endoscopy photo into a 3D surface you can rotate, zoom, and
+            light again. Built on my SEAMLESS research, it <strong>reduces the original lighting and highlights, then shines
+            a virtual lamp you can drag through the scene</strong>, with shadows that follow. Written in three.js and
+            TypeScript with custom GLSL shaders.</p>
+          <div class="metrics">
+            <div class="metric"><b class="num">60 FPS</b><span>160K triangles with live shadows (RTX 2070)</span></div>
+            <div class="metric"><b class="num">0 px</b><span>Offset between the 3D render and the input photo</span></div>
+            <div class="metric"><b class="num">1 photo</b><span>Input for each 3D surface</span></div>
+          </div>
+          <ul class="tags"><li class="tag">three.js</li><li class="tag">TypeScript</li><li class="tag">WebGL</li><li class="tag">GLSL</li><li class="tag">3D Reconstruction</li><li class="tag">Relighting</li></ul>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://mkwak13.github.io/seamless-3d-viewer/" target="_blank" rel="noopener">Open viewer <span class="ar up" aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="https://github.com/mkwak13/seamless-3d-viewer" target="_blank" rel="noopener">View code <span class="ar up" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="viewer">
+          <div class="stage" style="aspect-ratio: 1040 / 490; background: var(--viewer)">
+            <img width="1040" height="490" src="seamless_viewer.jpg" alt="Endoscopy photo next to its 3D surface lit by a virtual lamp from inside" loading="lazy" />
+          </div>
+          <div class="viewer-foot"><span>Image: HyperKvasir (Borgli et al., 2020), CC BY 4.0, modified</span></div>
+        </div>
+      </article>
+
       <div class="work-grid">
         <a class="card pcard wide" href="breathgs.html">
           <img width="640" height="512" class="ghost" src="breathgs_bg.jpg" alt="" aria-hidden="true" loading="lazy" />
