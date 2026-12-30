@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
+  <script src="js/i18n.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +24,7 @@
       <li><a href="index.html#projects">Work</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul></nav>
+    <a class="lang" href="?lang=ko" hreflang="ko" lang="ko">한국어</a>
     <a class="btn btn-primary btn-sm" href="mailto:minseok.kwak1438@gmail.com">Email me</a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -37,7 +39,7 @@
       <p class="sub">An inclusive winter sports game for neurodivergent children, played entirely with full-body motion. <strong>Eight winter activities, no controllers</strong>, all safe and engaging. Officially released on the Microsoft Store as <strong>MotionInput Winter Sportsday</strong>, free for Windows.</p>
       <p class="authors"><b>Minseok Kwak</b> · Team Lead · UCL, with the National Autistic Society &amp; MotionInputGames</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9nt5c9s7f0n7" target="_blank" rel="noopener">Get it on Microsoft Store <span class="ar up" aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9nt5c9s7f0n7" data-href-ko="https://apps.microsoft.com/detail/9nt5c9s7f0n7?hl=ko-KR&amp;gl=KR" target="_blank" rel="noopener">Get it on Microsoft Store <span class="ar up" aria-hidden="true">↗</span></a>
         <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=sv3pO3WMDEs" target="_blank" rel="noopener">Watch demo <span class="ar up" aria-hidden="true">↗</span></a>
         <a class="btn btn-secondary" href="https://students.cs.ucl.ac.uk/2024/group7/index.html" target="_blank" rel="noopener">Project site <span class="ar up" aria-hidden="true">↗</span></a>
         <a class="btn btn-secondary" href="https://github.com/mkwak13/winter-sports" target="_blank" rel="noopener">GitHub <span class="ar up" aria-hidden="true">↗</span></a>
@@ -114,6 +116,7 @@
   <span>UCL · NAS Partnership</span>
 </footer>
 
+<script>window.applyLang && applyLang();</script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

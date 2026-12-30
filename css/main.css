@@ -41,6 +41,11 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   --font: 'IBM Plex Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
+html[lang="ko"] {
+  --font: 'IBM Plex Sans', 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', ui-monospace, monospace;
+  word-break: keep-all; overflow-wrap: break-word;
+}
 
 body {
   font-family: var(--font);
@@ -91,6 +96,10 @@ strong { color: var(--ink); font-weight: 600; }
 .nav-links a:focus-visible::after { transform: scaleX(1); }
 @media (hover: hover) and (pointer: fine) { .nav-links a:hover::after { transform: scaleX(1); } }
 .menu-btn { display: none; }
+/* language switch: the label names the other language */
+.lang { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: border-color 200ms ease, color 200ms ease; }
+.lang:hover { border-color: var(--accent); color: var(--accent-ink); }
 @media (max-width: 860px) {
   .nav-links { display: none; position: fixed; inset: var(--nav) 0 auto; flex-direction: column; gap: 0; background: var(--surface);
     border-bottom: 1px solid var(--line); padding: 8px var(--gut) 16px; }

@@ -4,6 +4,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KO = document.documentElement.lang === 'ko', tr = function (en, ko) { return KO ? ko : en; };
 
 
   /* shared cardiac clock: the ECG trace and the background heart beat together */
@@ -519,8 +520,8 @@
         stage.classList.add('probing');
         if (out) {
           var d = sample(u, v);
-          var word = d < 0.33 ? 'near' : d < 0.66 ? 'mid' : 'far';
-          out.innerHTML = 'depth <b>' + d.toFixed(2) + '</b><span class="depth-bar" style="--d:' + (100 - (1 - d) * 100) + '%"><i></i></span>' + word;
+          var word = d < 0.33 ? tr('near', '가까움') : d < 0.66 ? tr('mid', '중간') : tr('far', '멂');
+          out.innerHTML = tr('depth', '깊이') + ' <b>' + d.toFixed(2) + '</b><span class="depth-bar" style="--d:' + (100 - (1 - d) * 100) + '%"><i></i></span>' + word;
         }
       });
       stage.addEventListener('pointerleave', function () { stage.classList.remove('probing'); if (out) out.innerHTML = idle; });
@@ -579,7 +580,9 @@
       var me = rows.filter(function (r) { return r.me; })[0], ref = rows.filter(function (r) { return r.ref; })[0];
       if (note && me && ref) {
         var diff = met.higher ? (me[state.m] - ref[state.m]) * 100 : (ref[state.m] - me[state.m]) / ref[state.m] * 100;
-        note.innerHTML = met.higher
+        var hint = met.higher ? tr(met.hint, '높을수록 좋음') : tr(met.hint, '낮을수록 좋음'), set = data.sets[state.ds].label;
+        if (KO) note.innerHTML = set + '에서 SHADeS 대비 SEAMLESS: ' + met.label + ' <b>' + diff.toFixed(1) + (met.higher ? '%p 높음' : '% 낮음') + '</b> (' + hint + ').';
+        else note.innerHTML = met.higher
           ? 'SEAMLESS vs SHADeS on ' + data.sets[state.ds].label + ': <b>+' + diff.toFixed(1) + ' points</b> ' + met.label + ' (' + met.hint + ').'
           : 'SEAMLESS vs SHADeS on ' + data.sets[state.ds].label + ': <b>' + diff.toFixed(1) + '% lower</b> ' + met.label + ' (' + met.hint + ').';
       }
@@ -609,7 +612,7 @@
           try { window.open(a.getAttribute('href'), '_blank', 'noopener'); } catch (err) {}
         }
         var show = function (msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(function () { toast.classList.remove('show'); }, 2800); };
-        copy(addr).then(function () { show('Email copied: ' + addr); }, function () { show('Email: ' + addr); });
+        copy(addr).then(function () { show(tr('Email copied: ', '이메일 주소를 복사했습니다: ') + addr); }, function () { show(tr('Email: ', '이메일: ') + addr); });
       });
     });
   })();
@@ -619,8 +622,8 @@
     btn.addEventListener('click', function () {
       var t = document.getElementById(btn.getAttribute('data-copy')).innerText;
       var swap = function (txt) { btn.classList.add('swap'); setTimeout(function () { btn.textContent = txt; btn.classList.remove('swap'); }, 120); };
-      var done = function () { swap('Copied'); setTimeout(function () { swap('Copy'); }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { btn.textContent = 'Select and copy'; });
+      var done = function () { swap(tr('Copied', '복사됨')); setTimeout(function () { swap(tr('Copy', '복사')); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { btn.textContent = tr('Select and copy', '선택해서 복사'); });
     });
   });
 
@@ -638,7 +641,7 @@
   var figs = $$('.figure img');
   if (figs.length) {
     var lb = document.createElement('div');
-    lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged figure');
+    lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', tr('Enlarged figure', '확대한 그림'));
     lb.innerHTML = '<img alt="">';
     document.body.appendChild(lb);
     var li = $('img', lb), last = null;
